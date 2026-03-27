@@ -41,7 +41,7 @@ def top_categories():
 
 def orders_per_second():
     return query_clickhouse(
-        "SELECT toStartOfSecond(created_at) as second, "
+        "SELECT created_at as second, "
         "count() as order_count "
         "FROM purchases "
         "WHERE created_at > now() - INTERVAL 5 MINUTE "
