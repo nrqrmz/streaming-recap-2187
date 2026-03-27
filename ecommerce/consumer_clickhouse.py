@@ -24,6 +24,8 @@ def clickhouse_callback(channel, method, properties, body):
             [parsed],
         )
 
+    print(f"[✓] {parsed['order_id']} | {parsed['product']:20s} | ${parsed['amount'] * parsed['quantity']:>8.2f} | {parsed['country']}")
+
 
 def receive_orders(host: str, port: int, rmq_username: str, rmq_password: str):
     connection = rabbitmq.get_connection(host, port, rmq_username, rmq_password)

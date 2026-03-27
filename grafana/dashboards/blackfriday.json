@@ -31,7 +31,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource" },
           "queryType": "sql",
-          "rawSql": "SELECT toStartOfSecond(created_at) as time, count() as orders FROM orders.purchases WHERE created_at >= now() - INTERVAL 10 MINUTE GROUP BY time ORDER BY time",
+          "rawSql": "SELECT toStartOfInterval(created_at, INTERVAL 1 SECOND) as time, count() as orders FROM orders.purchases WHERE created_at >= now() - INTERVAL 10 MINUTE GROUP BY time ORDER BY time",
           "refId": "A",
           "format": 1
         }
@@ -191,7 +191,7 @@
           "queryType": "sql",
           "rawSql": "SELECT category, sum(amount * quantity) as revenue FROM orders.purchases GROUP BY category ORDER BY revenue DESC",
           "refId": "A",
-          "format": 1
+          "format": 0
         }
       ]
     },
@@ -217,7 +217,7 @@
           "queryType": "sql",
           "rawSql": "SELECT country, count() as orders FROM orders.purchases GROUP BY country ORDER BY orders DESC",
           "refId": "A",
-          "format": 1
+          "format": 0
         }
       ]
     }
