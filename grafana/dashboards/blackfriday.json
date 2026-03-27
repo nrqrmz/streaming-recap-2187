@@ -183,7 +183,7 @@
       "options": {
         "legend": { "displayMode": "list", "placement": "right" },
         "pieType": "donut",
-        "reduceOptions": { "calcs": ["lastNotNull"] }
+        "reduceOptions": { "values": true }
       },
       "targets": [
         {
@@ -191,7 +191,7 @@
           "queryType": "sql",
           "rawSql": "SELECT category, sum(amount * quantity) as revenue FROM orders.purchases GROUP BY category ORDER BY revenue DESC",
           "refId": "A",
-          "format": 0
+          "format": 1
         }
       ]
     },
@@ -209,7 +209,8 @@
       },
       "options": {
         "legend": { "displayMode": "hidden" },
-        "orientation": "horizontal"
+        "orientation": "horizontal",
+        "xField": "country"
       },
       "targets": [
         {
@@ -217,7 +218,7 @@
           "queryType": "sql",
           "rawSql": "SELECT country, count() as orders FROM orders.purchases GROUP BY country ORDER BY orders DESC",
           "refId": "A",
-          "format": 0
+          "format": 1
         }
       ]
     }
